@@ -5,18 +5,38 @@
 <div class="container">
     <div class="header-row">
         <h1>Employees</h1>
-        <a href="@SortState.AppendTo("/create")" class="btn btn-primary">Add New Employee</a>
+        <a href="@WithListState("/create")" class="btn btn-primary">Add New Employee</a>
     </div>
 
-    @if (employees.Count == 0)
+    @if (!hasEmployees)
     {
         <div class="empty-state">
             <p>No employees found. Create your first employee!</p>
-            <a href="@SortState.AppendTo("/create")" class="btn btn-primary">Add Employee</a>
+            <a href="@WithListState("/create")" class="btn btn-primary">Add Employee</a>
         </div>
     }
     else
     {
+        <form method="get" action="/" class="dept-filter" role="search" aria-label="Filter employees by department">
+            @if (SortState.IsActive)
+            {
+                <input type="hidden" name="sort" value="@SortState.Column" />
+                <input type="hidden" name="dir" value="@SortState.Direction" />
+            }
+            <details class="dept-filter-dropdown">
+                <summary>Department <span class="dept-filter-summary">(@(filter.IsActive ? $"{filter.Selected.Count} selected" : "all"))</span></summary>
+                <fieldset class="dept-filter-options">
+                    <legend>Department</legend>
+                    @foreach (var department in departmentOptions)
+                    {
+                        <label><input type="checkbox" name="dept" value="@department" checked="@filter.IsSelected(department)" /> @department</label>
+                    }
+                </fieldset>
+            </details>
+            <button type="submit" class="btn btn-sm btn-primary">Apply</button>
+            <a href="@SortState.AppendTo("/")" class="btn btn-sm btn-secondary">Clear</a>
+        </form>
+
         <table class="employee-table">
             <thead>
                 <tr>
@@ -30,6 +50,10 @@
                                     <input type="hidden" name="sort" value="@next.Column" />
                                     <input type="hidden" name="dir" value="@next.Direction" />
                                 }
+                                @foreach (var department in filter.Selected)
+                                {
+                                    <input type="hidden" name="dept" value="@department" />
+                                }
                                 <button type="submit" class="sort-button">@label<span class="sort-indicator" aria-hidden="true">@SortState.IndicatorFor(column)</span></button>
                             </form>
                         </th>
@@ -38,6 +62,15 @@
                 </tr>
             </thead>
             <tbody>
+                @if (employees.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="no-matches">
+                            No employees match the selected departments.
+                            <a href="@SortState.AppendTo("/")">Clear filter</a>
+                        </td>
+                    </tr>
+                }
                 @foreach (var employee in employees)
                 {
                     <tr>
@@ -48,8 +81,8 @@
                         <td>@employee.HireDate:yyyy-MM-dd</td>
                         <td>@employee.Salary:C</td>
                         <td class="actions">
-                            <a href="@SortState.AppendTo($"/edit/{employee.Id}")" class="btn btn-sm btn-secondary">Edit</a>
-                            <a href="@SortState.AppendTo($"/delete/{employee.Id}")" class="btn btn-sm btn-danger">Delete</a>
+                            <a href="@WithListState($"/edit/{employee.Id}")" class="btn btn-sm btn-secondary">Edit</a>
+                            <a href="@WithListState($"/delete/{employee.Id}")" class="btn btn-sm btn-danger">Delete</a>
                         </td>
                     </tr>
                 }
@@ -68,10 +101,24 @@
     [Parameter]
     public EmployeeSort SortState { get; set; }
 
+    /// <summary>The department filter from the URL; departments that no longer exist are ignored.</summary>
+    [Parameter]
+    public EmployeeDepartmentFilter FilterState { get; set; } = EmployeeDepartmentFilter.None;
+
     private List<Employee> employees = new();
+    private IReadOnlyList<string> departmentOptions = [];
+    private EmployeeDepartmentFilter filter = EmployeeDepartmentFilter.None;
+    private bool hasEmployees;
 
     protected override async Task OnParametersSetAsync()
     {
-        employees = SortState.Apply(await Repository.GetAllAsync());
+        var all = await Repository.GetAllAsync();
+        hasEmployees = all.Count > 0;
+        departmentOptions = EmployeeDepartmentFilter.Options(all);
+        filter = FilterState.RestrictTo(departmentOptions);
+        employees = filter.Apply(SortState.Apply(all));
     }
+
+    /// <summary>Appends the current sort and filter to <paramref name="url"/>, so the user returns to the same view.</summary>
+    private string WithListState(string url) => filter.AppendTo(SortState.AppendTo(url));
 }

@@ -92,6 +92,73 @@ html, body {
     font-size: 12px;
 }
 
+/* Department filter */
+.dept-filter {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.dept-filter-dropdown {
+    position: relative;
+}
+
+.dept-filter-dropdown summary {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.dept-filter-dropdown summary:focus-visible,
+.dept-filter-options input:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.dept-filter-summary {
+    color: var(--secondary-color);
+}
+
+.dept-filter-options {
+    position: absolute;
+    z-index: 10;
+    min-width: 200px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin: 4px 0 0;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.dept-filter-options legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.dept-filter-options label {
+    display: block;
+    padding: 4px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.employee-table td.no-matches {
+    text-align: center;
+    padding: 24px;
+    color: var(--secondary-color);
+}
+
 /* Table Styles */
 .employee-table {
     width: 100%;

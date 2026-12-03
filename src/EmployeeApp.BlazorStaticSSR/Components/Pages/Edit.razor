@@ -4,7 +4,7 @@
 @using EmployeeCore.Shared.Services
 @inject IEmployeeRepository Repository
 
-<EmployeeForm Employee="employee" IsEditMode="true" SortState="SortState" />
+<EmployeeForm Employee="employee" IsEditMode="true" SortState="SortState" FilterState="FilterState" />
 
 @code {
     [Parameter]
@@ -21,7 +21,7 @@
         }
     }
 
-    // Sort state of the employee list, carried through so the user returns to the same order.
+    // Sort and filter state of the employee list, carried through so the user returns to the same view.
     [SupplyParameterFromQuery(Name = EmployeeSort.SortParameter)]
     private string? SortColumn { get; set; }
 
@@ -29,4 +29,9 @@
     private string? SortDirection { get; set; }
 
     private EmployeeSort SortState => EmployeeSort.Parse(SortColumn, SortDirection);
+
+    [SupplyParameterFromQuery(Name = EmployeeDepartmentFilter.Parameter)]
+    private string[]? Departments { get; set; }
+
+    private EmployeeDepartmentFilter FilterState => EmployeeDepartmentFilter.Parse(Departments);
 }
