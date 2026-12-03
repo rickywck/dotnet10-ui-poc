@@ -7,7 +7,7 @@
 <div class="container">
     <div class="header-row">
         <h1>Delete Employee</h1>
-        <a href="/" class="btn btn-secondary">Back to List</a>
+        <a href="@SortState.AppendTo("/")" class="btn btn-secondary">Back to List</a>
     </div>
 
     @if (employee != null)
@@ -42,9 +42,9 @@
                 </div>
             </div>
 
-            <form method="post" action="/delete/@employee.Id?handler=confirm" class="delete-form">
+            <form method="post" action="@SortState.AppendTo($"/delete/{employee.Id}?handler=confirm")" class="delete-form">
                 <button type="submit" class="btn btn-danger">Delete</button>
-                <a href="/" class="btn btn-secondary">Cancel</a>
+                <a href="@SortState.AppendTo("/")" class="btn btn-secondary">Cancel</a>
             </form>
         </div>
     }
@@ -52,7 +52,7 @@
     {
         <div class="empty-state">
             <p>Employee not found.</p>
-            <a href="/" class="btn btn-primary">Back to List</a>
+            <a href="@SortState.AppendTo("/")" class="btn btn-primary">Back to List</a>
         </div>
     }
 </div>
@@ -67,4 +67,13 @@
     {
         employee = await Repository.GetByIdAsync(Id);
     }
+
+    // Sort state of the employee list, carried through so the user returns to the same order.
+    [SupplyParameterFromQuery(Name = EmployeeSort.SortParameter)]
+    private string? SortColumn { get; set; }
+
+    [SupplyParameterFromQuery(Name = EmployeeSort.DirectionParameter)]
+    private string? SortDirection { get; set; }
+
+    private EmployeeSort SortState => EmployeeSort.Parse(SortColumn, SortDirection);
 }

@@ -7,7 +7,7 @@
 <div class="container">
     <div class="header-row">
         <h1>@(IsEditMode ? "Edit Employee" : "Create Employee")</h1>
-        <a href="/" class="btn btn-secondary">Back to List</a>
+        <a href="@SortState.AppendTo("/")" class="btn btn-secondary">Back to List</a>
     </div>
 
     @if (validationErrors.Count > 0)
@@ -22,7 +22,7 @@
         </div>
     }
 
-    <form method="post" action="@(IsEditMode ? $"/edit/{Employee.Id}" : "/create")" class="employee-form">
+    <form method="post" action="@SortState.AppendTo(IsEditMode ? $"/edit/{Employee.Id}" : "/create")" class="employee-form">
         @if (IsEditMode)
         {
             <div class="form-group">
@@ -68,7 +68,7 @@
 
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">@(IsEditMode ? "Save" : "Create")</button>
-            <a href="/" class="btn btn-secondary">Cancel</a>
+            <a href="@SortState.AppendTo("/")" class="btn btn-secondary">Cancel</a>
         </div>
     </form>
 </div>
@@ -79,6 +79,9 @@
 
     [Parameter]
     public bool IsEditMode { get; set; }
+
+    [Parameter]
+    public EmployeeSort SortState { get; set; }
 
     private List<string> validationErrors = new();
 
