@@ -17,7 +17,7 @@ public class DeleteModel : PageModel
     [BindProperty]
     public Employee Employee { get; set; } = new();
 
-    // Sort state of the employee list, carried through so the user returns to the same order.
+    // Sort and filter state of the employee list, carried through so the user returns to the same view.
     [BindProperty(SupportsGet = true)]
     public string? Sort { get; set; }
 
@@ -25,6 +25,14 @@ public class DeleteModel : PageModel
     public string? Dir { get; set; }
 
     public EmployeeSort SortState => EmployeeSort.Parse(Sort, Dir);
+
+    [BindProperty(SupportsGet = true)]
+    public string[]? Dept { get; set; }
+
+    public EmployeeDepartmentFilter FilterState => EmployeeDepartmentFilter.Parse(Dept);
+
+    /// <summary>The employee list URL with the carried sort and filter state.</summary>
+    public string ListUrl => FilterState.AppendTo(SortState.AppendTo(Url.Page("./Index")!));
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
@@ -46,6 +54,6 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        return RedirectToPage("./Index", new { sort = SortState.Column, dir = SortState.Direction });
+        return LocalRedirect(ListUrl);
     }
 }
