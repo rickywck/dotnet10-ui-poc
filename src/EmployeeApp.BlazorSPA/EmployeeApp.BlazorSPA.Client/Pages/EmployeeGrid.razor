@@ -18,7 +18,7 @@
             <p>Loading employees...</p>
         </div>
     }
-    else if (employees.Count == 0)
+    else if (allEmployees.Count == 0)
     {
         <div class="empty-state">
             <p>No employees found. Create your first employee!</p>
@@ -27,6 +27,21 @@
     }
     else
     {
+        <form class="dept-filter" role="search" aria-label="Filter employees by department" @onsubmit="ApplyFilter">
+            <details class="dept-filter-dropdown">
+                <summary>Department <span class="dept-filter-summary">(@(filter.IsActive ? $"{filter.Selected.Count} selected" : "all"))</span></summary>
+                <fieldset class="dept-filter-options">
+                    <legend>Department</legend>
+                    @foreach (var department in departmentOptions)
+                    {
+                        <label><input type="checkbox" name="dept" value="@department" checked="@pendingDepartments.Contains(department)" @onchange="e => TogglePending(department, e.Value is true)" /> @department</label>
+                    }
+                </fieldset>
+            </details>
+            <button type="submit" class="btn btn-sm btn-primary">Apply</button>
+            <button type="button" class="btn btn-sm btn-secondary" @onclick="ClearFilter">Clear</button>
+        </form>
+
         <table class="employee-table">
             <thead>
                 <tr>
@@ -40,6 +55,15 @@
                 </tr>
             </thead>
             <tbody>
+                @if (employees.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="no-matches">
+                            No employees match the selected departments.
+                            <a href="@SortState.AppendTo("/")" @onclick="ClearFilter" @onclick:preventDefault>Clear filter</a>
+                        </td>
+                    </tr>
+                }
                 @foreach (var employee in employees)
                 {
                     <tr>
@@ -81,7 +105,7 @@
         ("department", "Department"), ("hiredate", "Hire Date"), ("salary", "Salary")
     ];
 
-    // Sort state of the employee list, carried in the URL so it survives a refresh and the return to the list.
+    // Sort and filter state of the employee list, carried in the URL so it survives a refresh and the return to the list.
     [SupplyParameterFromQuery(Name = EmployeeSort.SortParameter)]
     private string? SortColumn { get; set; }
 
@@ -90,8 +114,16 @@
 
     private EmployeeSort SortState => EmployeeSort.Parse(SortColumn, SortDirection);
 
+    [SupplyParameterFromQuery(Name = EmployeeDepartmentFilter.Parameter)]
+    private string[]? Departments { get; set; }
+
     private List<Employee> allEmployees = new();
     private List<Employee> employees = new();
+    private IReadOnlyList<string> departmentOptions = [];
+    // The filter from the URL, limited to departments that currently exist.
+    private EmployeeDepartmentFilter filter = EmployeeDepartmentFilter.None;
+    // Ticked but not yet applied departments; Apply puts them in the URL.
+    private HashSet<string> pendingDepartments = new(StringComparer.OrdinalIgnoreCase);
     private bool isLoading = true;
     private bool showDeleteDialog = false;
     private Employee? employeeToDelete;
@@ -103,31 +135,65 @@
 
     protected override void OnParametersSet()
     {
-        // Runs again when the sort query changes on the same page.
-        employees = SortState.Apply(allEmployees);
+        // Runs again when the sort or filter query changes on the same page.
+        ApplyListState();
     }
 
     private async Task LoadEmployees()
     {
         isLoading = true;
         allEmployees = await ApiClient.GetAllAsync();
-        employees = SortState.Apply(allEmployees);
+        ApplyListState();
         isLoading = false;
+    }
+
+    private void ApplyListState()
+    {
+        departmentOptions = EmployeeDepartmentFilter.Options(allEmployees);
+        filter = EmployeeDepartmentFilter.Parse(Departments).RestrictTo(departmentOptions);
+        pendingDepartments = new HashSet<string>(filter.Selected, StringComparer.OrdinalIgnoreCase);
+        employees = filter.Apply(SortState.Apply(allEmployees));
+    }
+
+    /// <summary>Appends the current sort and filter to <paramref name="url"/>, so the user returns to the same view.</summary>
+    private string WithListState(string url) => filter.AppendTo(SortState.AppendTo(url));
+
+    private void TogglePending(string department, bool isChecked)
+    {
+        if (isChecked)
+        {
+            pendingDepartments.Add(department);
+        }
+        else
+        {
+            pendingDepartments.Remove(department);
+        }
+    }
+
+    private void ApplyFilter()
+    {
+        var pending = EmployeeDepartmentFilter.Parse(pendingDepartments).RestrictTo(departmentOptions);
+        NavigationManager.NavigateTo(pending.AppendTo(SortState.AppendTo("/")));
+    }
+
+    private void ClearFilter()
+    {
+        NavigationManager.NavigateTo(SortState.AppendTo("/"));
     }
 
     private void NavigateToCreate()
     {
-        NavigationManager.NavigateTo(SortState.AppendTo("/create"));
+        NavigationManager.NavigateTo(WithListState("/create"));
     }
 
     private void SortBy(string column)
     {
-        NavigationManager.NavigateTo(SortState.Toggle(column).AppendTo("/"));
+        NavigationManager.NavigateTo(filter.AppendTo(SortState.Toggle(column).AppendTo("/")));
     }
 
     private void NavigateToEdit(int id)
     {
-        NavigationManager.NavigateTo(SortState.AppendTo($"/edit/{id}"));
+        NavigationManager.NavigateTo(WithListState($"/edit/{id}"));
     }
 
     private void ConfirmDelete(Employee employee)

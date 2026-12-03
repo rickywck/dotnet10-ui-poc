@@ -87,7 +87,7 @@
     [Parameter]
     public int? Id { get; set; }
 
-    // Sort state of the employee list, carried in the URL so it survives a refresh and the return to the list.
+    // Sort and filter state of the employee list, carried in the URL so it survives a refresh and the return to the list.
     [SupplyParameterFromQuery(Name = EmployeeSort.SortParameter)]
     private string? SortColumn { get; set; }
 
@@ -95,6 +95,13 @@
     private string? SortDirection { get; set; }
 
     private EmployeeSort SortState => EmployeeSort.Parse(SortColumn, SortDirection);
+
+    [SupplyParameterFromQuery(Name = EmployeeDepartmentFilter.Parameter)]
+    private string[]? Departments { get; set; }
+
+    private EmployeeDepartmentFilter FilterState => EmployeeDepartmentFilter.Parse(Departments);
+
+    private string ListUrl => FilterState.AppendTo(SortState.AppendTo("/"));
 
     private Employee Employee = new() { HireDate = DateTime.Today };
     private bool isLoading = false;
@@ -140,7 +147,7 @@
             {
                 await ApiClient.CreateAsync(Employee);
             }
-            NavigationManager.NavigateTo(SortState.AppendTo("/"));
+            NavigationManager.NavigateTo(ListUrl);
         }
         catch (Exception ex)
         {
@@ -154,6 +161,6 @@
 
     private void Cancel()
     {
-        NavigationManager.NavigateTo(SortState.AppendTo("/"));
+        NavigationManager.NavigateTo(ListUrl);
     }
 }
