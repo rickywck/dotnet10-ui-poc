@@ -1,6 +1,7 @@
 @page "/create"
 @page "/edit/{id:int}"
 @using EmployeeCore.Shared.Models
+@using EmployeeCore.Shared.Services
 @using EmployeeCore.Shared.Validators
 @using EmployeeApp.BlazorSPA.Client.Services
 @rendermode @(new Microsoft.AspNetCore.Components.Web.InteractiveWebAssemblyRenderMode(prerender: false))
@@ -86,6 +87,15 @@
     [Parameter]
     public int? Id { get; set; }
 
+    // Sort state of the employee list, carried in the URL so it survives a refresh and the return to the list.
+    [SupplyParameterFromQuery(Name = EmployeeSort.SortParameter)]
+    private string? SortColumn { get; set; }
+
+    [SupplyParameterFromQuery(Name = EmployeeSort.DirectionParameter)]
+    private string? SortDirection { get; set; }
+
+    private EmployeeSort SortState => EmployeeSort.Parse(SortColumn, SortDirection);
+
     private Employee Employee = new() { HireDate = DateTime.Today };
     private bool isLoading = false;
     private bool isSubmitting = false;
@@ -130,7 +140,7 @@
             {
                 await ApiClient.CreateAsync(Employee);
             }
-            NavigationManager.NavigateTo("/");
+            NavigationManager.NavigateTo(SortState.AppendTo("/"));
         }
         catch (Exception ex)
         {
@@ -144,6 +154,6 @@
 
     private void Cancel()
     {
-        NavigationManager.NavigateTo("/");
+        NavigationManager.NavigateTo(SortState.AppendTo("/"));
     }
 }

@@ -7,7 +7,7 @@
 <div class="container">
     <div class="header-row">
         <h1>Create Employee</h1>
-        <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+        <a asp-page="./Index" asp-route-sort="@Model.SortState.Column" asp-route-dir="@Model.SortState.Direction" class="btn btn-secondary">Back to List</a>
     </div>
 
     <form method="post" class="employee-form">
@@ -51,7 +51,7 @@
 
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">Create</button>
-            <a asp-page="./Index" class="btn btn-secondary">Cancel</a>
+            <a asp-page="./Index" asp-route-sort="@Model.SortState.Column" asp-route-dir="@Model.SortState.Direction" class="btn btn-secondary">Cancel</a>
         </div>
     </form>
 </div>

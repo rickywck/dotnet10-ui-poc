@@ -8,4 +8,7 @@
     <Project Path="src/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA.Client/EmployeeApp.BlazorSPA.Client.csproj" />
     <Project Path="src/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EmployeeCore.Shared.Tests/EmployeeCore.Shared.Tests.csproj" />
+  </Folder>
 </Solution>

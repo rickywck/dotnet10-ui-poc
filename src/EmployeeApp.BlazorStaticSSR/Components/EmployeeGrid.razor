@@ -5,14 +5,14 @@
 <div class="container">
     <div class="header-row">
         <h1>Employees</h1>
-        <a href="/create" class="btn btn-primary">Add New Employee</a>
+        <a href="@SortState.AppendTo("/create")" class="btn btn-primary">Add New Employee</a>
     </div>
 
     @if (employees.Count == 0)
     {
         <div class="empty-state">
             <p>No employees found. Create your first employee!</p>
-            <a href="/create" class="btn btn-primary">Add Employee</a>
+            <a href="@SortState.AppendTo("/create")" class="btn btn-primary">Add Employee</a>
         </div>
     }
     else
@@ -20,12 +20,20 @@
         <table class="employee-table">
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Department</th>
-                    <th>Hire Date</th>
-                    <th>Salary</th>
+                    @foreach (var (column, label) in SortableHeaders)
+                    {
+                        var next = SortState.Toggle(column);
+                        <th aria-sort="@SortState.AriaSortFor(column)">
+                            <form method="get" action="/" class="sort-form">
+                                @if (next.IsActive)
+                                {
+                                    <input type="hidden" name="sort" value="@next.Column" />
+                                    <input type="hidden" name="dir" value="@next.Direction" />
+                                }
+                                <button type="submit" class="sort-button">@label<span class="sort-indicator" aria-hidden="true">@SortState.IndicatorFor(column)</span></button>
+                            </form>
+                        </th>
+                    }
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -40,8 +48,8 @@
                         <td>@employee.HireDate:yyyy-MM-dd</td>
                         <td>@employee.Salary:C</td>
                         <td class="actions">
-                            <a href="/edit/@employee.Id" class="btn btn-sm btn-secondary">Edit</a>
-                            <a href="/delete/@employee.Id" class="btn btn-sm btn-danger">Delete</a>
+                            <a href="@SortState.AppendTo($"/edit/{employee.Id}")" class="btn btn-sm btn-secondary">Edit</a>
+                            <a href="@SortState.AppendTo($"/delete/{employee.Id}")" class="btn btn-sm btn-danger">Delete</a>
                         </td>
                     </tr>
                 }
@@ -51,10 +59,19 @@
 </div>
 
 @code {
+    private static readonly (string Column, string Label)[] SortableHeaders =
+    [
+        ("id", "ID"), ("name", "Name"), ("email", "Email"),
+        ("department", "Department"), ("hiredate", "Hire Date"), ("salary", "Salary")
+    ];
+
+    [Parameter]
+    public EmployeeSort SortState { get; set; }
+
     private List<Employee> employees = new();
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnParametersSetAsync()
     {
-        employees = await Repository.GetAllAsync();
+        employees = SortState.Apply(await Repository.GetAllAsync());
     }
 }

@@ -18,6 +18,15 @@ public class EditModel : PageModel
     [BindProperty]
     public Employee Employee { get; set; } = new();
 
+    // Sort state of the employee list, carried through so the user returns to the same order.
+    [BindProperty(SupportsGet = true)]
+    public string? Sort { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string? Dir { get; set; }
+
+    public EmployeeSort SortState => EmployeeSort.Parse(Sort, Dir);
+
     public async Task<IActionResult> OnGetAsync(int id)
     {
         var employee = await _repository.GetByIdAsync(id);
@@ -54,6 +63,6 @@ public class EditModel : PageModel
             return NotFound();
         }
 
-        return RedirectToPage("./Index");
+        return RedirectToPage("./Index", new { sort = SortState.Column, dir = SortState.Direction });
     }
 }

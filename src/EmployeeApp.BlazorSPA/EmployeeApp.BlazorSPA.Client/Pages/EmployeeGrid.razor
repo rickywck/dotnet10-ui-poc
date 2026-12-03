@@ -1,5 +1,6 @@
 @page "/"
 @using EmployeeCore.Shared.Models
+@using EmployeeCore.Shared.Services
 @using EmployeeApp.BlazorSPA.Client.Services
 @rendermode @(new Microsoft.AspNetCore.Components.Web.InteractiveWebAssemblyRenderMode(prerender: false))
 @inject EmployeeApiClient ApiClient
@@ -29,12 +30,12 @@
         <table class="employee-table">
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Department</th>
-                    <th>Hire Date</th>
-                    <th>Salary</th>
+                    @foreach (var (column, label) in SortableHeaders)
+                    {
+                        <th aria-sort="@SortState.AriaSortFor(column)">
+                            <button type="button" class="sort-button" @onclick="() => SortBy(column)">@label<span class="sort-indicator" aria-hidden="true">@SortState.IndicatorFor(column)</span></button>
+                        </th>
+                    }
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -74,6 +75,22 @@
 }
 
 @code {
+    private static readonly (string Column, string Label)[] SortableHeaders =
+    [
+        ("id", "ID"), ("name", "Name"), ("email", "Email"),
+        ("department", "Department"), ("hiredate", "Hire Date"), ("salary", "Salary")
+    ];
+
+    // Sort state of the employee list, carried in the URL so it survives a refresh and the return to the list.
+    [SupplyParameterFromQuery(Name = EmployeeSort.SortParameter)]
+    private string? SortColumn { get; set; }
+
+    [SupplyParameterFromQuery(Name = EmployeeSort.DirectionParameter)]
+    private string? SortDirection { get; set; }
+
+    private EmployeeSort SortState => EmployeeSort.Parse(SortColumn, SortDirection);
+
+    private List<Employee> allEmployees = new();
     private List<Employee> employees = new();
     private bool isLoading = true;
     private bool showDeleteDialog = false;
@@ -84,21 +101,33 @@
         await LoadEmployees();
     }
 
+    protected override void OnParametersSet()
+    {
+        // Runs again when the sort query changes on the same page.
+        employees = SortState.Apply(allEmployees);
+    }
+
     private async Task LoadEmployees()
     {
         isLoading = true;
-        employees = await ApiClient.GetAllAsync();
+        allEmployees = await ApiClient.GetAllAsync();
+        employees = SortState.Apply(allEmployees);
         isLoading = false;
     }
 
     private void NavigateToCreate()
     {
-        NavigationManager.NavigateTo("/create");
+        NavigationManager.NavigateTo(SortState.AppendTo("/create"));
+    }
+
+    private void SortBy(string column)
+    {
+        NavigationManager.NavigateTo(SortState.Toggle(column).AppendTo("/"));
     }
 
     private void NavigateToEdit(int id)
     {
-        NavigationManager.NavigateTo($"/edit/{id}");
+        NavigationManager.NavigateTo(SortState.AppendTo($"/edit/{id}"));
     }
 
     private void ConfirmDelete(Employee employee)

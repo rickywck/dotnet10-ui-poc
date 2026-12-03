@@ -7,7 +7,7 @@
 <div class="container">
     <div class="header-row">
         <h1>Delete Employee</h1>
-        <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+        <a asp-page="./Index" asp-route-sort="@Model.SortState.Column" asp-route-dir="@Model.SortState.Direction" class="btn btn-secondary">Back to List</a>
     </div>
 
     <div class="delete-confirmation">
@@ -42,7 +42,7 @@
 
         <form method="post" class="delete-form">
             <button type="submit" class="btn btn-danger">Delete</button>
-            <a asp-page="./Index" class="btn btn-secondary">Cancel</a>
+            <a asp-page="./Index" asp-route-sort="@Model.SortState.Column" asp-route-dir="@Model.SortState.Direction" class="btn btn-secondary">Cancel</a>
         </form>
     </div>
 </div>

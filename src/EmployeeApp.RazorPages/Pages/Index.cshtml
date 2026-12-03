@@ -7,14 +7,14 @@
 <div class="container">
     <div class="header-row">
         <h1>Employees</h1>
-        <a asp-page="./Create" class="btn btn-primary">Add New Employee</a>
+        <a asp-page="./Create" asp-route-sort="@Model.SortState.Column" asp-route-dir="@Model.SortState.Direction" class="btn btn-primary">Add New Employee</a>
     </div>
 
     @if (Model.Employees.Count == 0)
     {
         <div class="empty-state">
             <p>No employees found. Create your first employee!</p>
-            <a asp-page="./Create" class="btn btn-primary">Add Employee</a>
+            <a asp-page="./Create" asp-route-sort="@Model.SortState.Column" asp-route-dir="@Model.SortState.Direction" class="btn btn-primary">Add Employee</a>
         </div>
     }
     else
@@ -22,12 +22,20 @@
         <table class="employee-table">
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Department</th>
-                    <th>Hire Date</th>
-                    <th>Salary</th>
+                    @foreach (var (column, label) in IndexModel.SortableHeaders)
+                    {
+                        var next = Model.SortState.Toggle(column);
+                        <th aria-sort="@Model.SortState.AriaSortFor(column)">
+                            <form method="get" asp-page="./Index" class="sort-form">
+                                @if (next.IsActive)
+                                {
+                                    <input type="hidden" name="sort" value="@next.Column" />
+                                    <input type="hidden" name="dir" value="@next.Direction" />
+                                }
+                                <button type="submit" class="sort-button">@label<span class="sort-indicator" aria-hidden="true">@Model.SortState.IndicatorFor(column)</span></button>
+                            </form>
+                        </th>
+                    }
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -42,8 +50,8 @@
                         <td>@employee.HireDate:yyyy-MM-dd</td>
                         <td>@employee.Salary:C</td>
                         <td class="actions">
-                            <a asp-page="./Edit" asp-route-id="@employee.Id" class="btn btn-sm btn-secondary">Edit</a>
-                            <a asp-page="./Delete" asp-route-id="@employee.Id" class="btn btn-sm btn-danger">Delete</a>
+                            <a asp-page="./Edit" asp-route-id="@employee.Id" asp-route-sort="@Model.SortState.Column" asp-route-dir="@Model.SortState.Direction" class="btn btn-sm btn-secondary">Edit</a>
+                            <a asp-page="./Delete" asp-route-id="@employee.Id" asp-route-sort="@Model.SortState.Column" asp-route-dir="@Model.SortState.Direction" class="btn btn-sm btn-danger">Delete</a>
                         </td>
                     </tr>
                 }
