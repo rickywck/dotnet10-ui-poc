@@ -18,6 +18,15 @@ public class CreateModel : PageModel
     [BindProperty]
     public Employee Employee { get; set; } = new();
 
+    // Sort state of the employee list, carried through so the user returns to the same order.
+    [BindProperty(SupportsGet = true)]
+    public string? Sort { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string? Dir { get; set; }
+
+    public EmployeeSort SortState => EmployeeSort.Parse(Sort, Dir);
+
     public void OnGet()
     {
         Employee = new Employee
@@ -45,6 +54,6 @@ public class CreateModel : PageModel
         }
 
         await _repository.CreateAsync(Employee);
-        return RedirectToPage("./Index");
+        return RedirectToPage("./Index", new { sort = SortState.Column, dir = SortState.Direction });
     }
 }

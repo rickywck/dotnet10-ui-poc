@@ -14,10 +14,24 @@ public class IndexModel : PageModel
         _repository = repository;
     }
 
+    public static readonly (string Column, string Label)[] SortableHeaders =
+    [
+        ("id", "ID"), ("name", "Name"), ("email", "Email"),
+        ("department", "Department"), ("hiredate", "Hire Date"), ("salary", "Salary")
+    ];
+
+    [BindProperty(SupportsGet = true)]
+    public string? Sort { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string? Dir { get; set; }
+
+    public EmployeeSort SortState => EmployeeSort.Parse(Sort, Dir);
+
     public List<Employee> Employees { get; set; } = new();
 
     public async Task OnGetAsync()
     {
-        Employees = await _repository.GetAllAsync();
+        Employees = SortState.Apply(await _repository.GetAllAsync());
     }
 }
