@@ -12,8 +12,8 @@
 
 ## 3. Blazor Static SSR
 
-- [ ] 3.1 In `Components/App.razor` load the theme script synchronously in `<head>` before `app.css`; in `Components/Layout/MainLayout.razor` (+ `MainLayout.razor.css`) add the top nav bar with the app name linking to `/` and the switch (design.md Decision 4–5); do not add `blazor.web.js`; verify with `dotnet run` + `curl` that `/`, `/create`, `/edit/1`, `/delete/1` contain the head script before the stylesheet, the nav bar and the switch markup
-- [ ] 3.2 Tokenise `wwwroot/app.css` exactly as in 2.2 (incl. `.delete-confirmation`, `.employee-details`, `.employee-detail-view`, `.detail-row`) and add the dark overrides; verify by grep that no literal colour remains outside the token blocks
+- [x] 3.1 In `Components/App.razor` load the theme script synchronously in `<head>` before `app.css`; in `Components/Layout/MainLayout.razor` (+ `MainLayout.razor.css`) add the top nav bar with the app name linking to `/` and the switch (design.md Decision 4–5); do not add `blazor.web.js`; verify with `dotnet run` + `curl` that `/`, `/create`, `/edit/1`, `/delete/1` contain the head script before the stylesheet, the nav bar and the switch markup
+- [x] 3.2 Tokenise `wwwroot/app.css` exactly as in 2.2 (incl. `.delete-confirmation`, `.employee-details`, `.employee-detail-view`, `.detail-row`) and add the dark overrides; verify by grep that no literal colour remains outside the token blocks
 - [ ] 3.3 Manually check the Static SSR app with the same checklist as 2.3 (create/edit/delete POSTs are a known pre-existing HTTP 400 defect — only check those pages render themed) and record the result in the PR
 
 ## 4. Blazor WebAssembly
