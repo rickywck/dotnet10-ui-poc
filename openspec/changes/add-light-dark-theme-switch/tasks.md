@@ -24,8 +24,8 @@
 
 ## 5. Cross-app integration
 
-- [ ] 5.1 Confirm the three apps' switch markup, labels, accessible name and dark token values are identical (diff the switch markup and the `:root` / `[data-bs-theme="dark"]` blocks across the three stylesheets) and that `dotnet build EmployeeAppDemo.slnx` and `dotnet test EmployeeAppDemo.slnx` pass
-- [ ] 5.2 Add a short "Light / dark theme" note to `README.md` (switch location, OS default, per-browser memory) and verify it renders in the GitHub preview
+- [x] 5.1 Confirm the three apps' switch markup, labels, accessible name and dark token values are identical (diff the switch markup and the `:root` / `[data-bs-theme="dark"]` blocks across the three stylesheets) and that `dotnet build EmployeeAppDemo.slnx` and `dotnet test EmployeeAppDemo.slnx` pass
+- [x] 5.2 Add a short "Light / dark theme" note to `README.md` (switch location, OS default, per-browser memory) and verify it renders in the GitHub preview
 
 ## Workflow follow-up
 
