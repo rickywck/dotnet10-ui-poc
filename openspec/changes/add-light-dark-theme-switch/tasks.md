@@ -2,7 +2,7 @@
 
 ## 1. Shared theme script
 
-- [ ] 1.1 Write `theme.js` per design.md Decision 2–3 (resolve saved choice → OS preference, set `data-bs-theme` on `<html>`, `try/catch` around `localStorage`, delegated click handler on `[data-theme-value]`, `aria-pressed` sync, reveal the `hidden` switch group, `enhancedload` re-apply when `Blazor` exists) and place identical copies at `src/EmployeeApp.RazorPages/wwwroot/js/theme.js`, `src/EmployeeApp.BlazorStaticSSR/wwwroot/theme.js` and `src/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA/wwwroot/theme.js`; verify the three files are byte-identical (`diff`)
+- [x] 1.1 Write `theme.js` per design.md Decision 2–3 (resolve saved choice → OS preference, set `data-bs-theme` on `<html>`, `try/catch` around `localStorage`, delegated click handler on `[data-theme-value]`, `aria-pressed` sync, reveal the `hidden` switch group, `enhancedload` re-apply when `Blazor` exists) and place identical copies at `src/EmployeeApp.RazorPages/wwwroot/js/theme.js`, `src/EmployeeApp.BlazorStaticSSR/wwwroot/theme.js` and `src/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA/wwwroot/theme.js`; verify the three files are byte-identical (`diff`)
 
 ## 2. Razor Pages
 
