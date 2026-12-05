@@ -18,8 +18,8 @@
 
 ## 4. Blazor WebAssembly
 
-- [ ] 4.1 In `EmployeeApp.BlazorSPA/Components/App.razor` load the theme script synchronously in `<head>` before `app.css`; in `Components/Layout/MainLayout.razor` (+ `.razor.css`) add the same nav bar and switch as 3.1; verify with `dotnet run` + `curl` that the server-rendered `/` and `/create` contain the head script, the nav bar and the switch markup
-- [ ] 4.2 Tokenise `wwwroot/app.css` as in 2.2 (incl. `.modal-overlay`, `.modal-content`, `.validation-message`, `.btn:disabled`) and add the dark overrides; verify by grep that no literal colour remains outside the token blocks
+- [x] 4.1 In `EmployeeApp.BlazorSPA/Components/App.razor` load the theme script synchronously in `<head>` before `app.css`; in `Components/Layout/MainLayout.razor` (+ `.razor.css`) add the same nav bar and switch as 3.1; verify with `dotnet run` + `curl` that the server-rendered `/` and `/create` contain the head script, the nav bar and the switch markup
+- [x] 4.2 Tokenise `wwwroot/app.css` as in 2.2 (incl. `.modal-overlay`, `.modal-content`, `.validation-message`, `.btn:disabled`) and add the dark overrides; verify by grep that no literal colour remains outside the token blocks
 - [ ] 4.3 Manually check the WebAssembly app with the checklist of 2.3, additionally: with "Dark" saved, navigate list → create → cancel → edit → save and confirm no light flash and the switch stays "Dark" (enhanced/client-side navigation); record the result in the PR
 
 ## 5. Cross-app integration
