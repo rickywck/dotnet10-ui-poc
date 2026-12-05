@@ -15,6 +15,7 @@ The application provides identical functionality across all three approaches: ba
 - [Build Instructions](#build-instructions)
 - [Run Instructions](#run-instructions)
 - [Understanding the Three Approaches](#understanding-the-three-approaches)
+- [Light / Dark Theme](#light--dark-theme)
 - [Troubleshooting](#troubleshooting)
 
 ## Prerequisites
@@ -198,6 +199,14 @@ All three implementations use CSV files for data storage:
 - **Sample data included:** 5 pre-populated employee records
 
 **Note:** Each UI variant maintains its own CSV file for demonstration purposes.
+
+## Light / Dark Theme
+
+Each app has a **Light | Dark** switch on the right of the top navigation bar.
+
+- **Default:** on a first visit the theme follows your operating system / browser colour-scheme setting.
+- **Remembered per browser:** an explicit choice is saved in the browser's local storage (per app, since each runs on its own port) and applies to every page and after a restart. Nothing is stored on the server.
+- **How it works:** an identical plain-JavaScript `theme.js` in each app sets `data-bs-theme="light|dark"` on `<html>` before the page is painted; the colours come from CSS custom properties in `site.css` / `app.css`. With JavaScript disabled the apps render in Light and the switch is hidden.
 
 ## Troubleshooting
 

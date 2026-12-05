@@ -1,6 +1,22 @@
 ﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
+/* Colour theme tokens for the layout (header + footer); see the theme tokens in site.css. */
+header, footer {
+  --layout-link-color: #0077cc;
+  --layout-rule-color: #e5e5e5;
+  --layout-shadow-color: rgba(0, 0, 0, .05);
+  --layout-primary: #1b6ec2;
+  --layout-primary-border: #1861ac;
+  --layout-on-primary: #fff;
+}
+
+[data-bs-theme="dark"] header, [data-bs-theme="dark"] footer {
+  --layout-link-color: #6ea8fe;
+  --layout-rule-color: #495057;
+  --layout-shadow-color: rgba(0, 0, 0, .5);
+}
+
 a.navbar-brand {
   white-space: normal;
   text-align: center;
@@ -8,30 +24,30 @@ a.navbar-brand {
 }
 
 a {
-  color: #0077cc;
+  color: var(--layout-link-color);
 }
 
 .btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+  color: var(--layout-on-primary);
+  background-color: var(--layout-primary);
+  border-color: var(--layout-primary-border);
 }
 
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+  color: var(--layout-on-primary);
+  background-color: var(--layout-primary);
+  border-color: var(--layout-primary-border);
 }
 
 .border-top {
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--layout-rule-color);
 }
 .border-bottom {
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--layout-rule-color);
 }
 
 .box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+  box-shadow: 0 .25rem .75rem var(--layout-shadow-color);
 }
 
 button.accept-policy {

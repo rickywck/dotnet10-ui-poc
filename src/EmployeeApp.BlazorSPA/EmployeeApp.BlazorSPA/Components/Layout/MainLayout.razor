@@ -1,5 +1,15 @@
 @inherits LayoutComponentBase
 
+<header class="top-nav-header">
+    <nav class="top-nav">
+        <a class="top-nav-brand" href="/">EmployeeApp.BlazorSPA</a>
+        <div class="theme-switch" role="group" aria-label="Colour theme" hidden>
+            <button type="button" data-theme-value="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-value="dark" aria-pressed="false">Dark</button>
+        </div>
+    </nav>
+</header>
+
 <div class="app-container">
     @Body
 </div>
