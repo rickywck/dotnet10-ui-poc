@@ -1,12 +1,56 @@
 /* Employee App Shared Styles */
 
+/* Colour theme tokens: light (default) and dark. Keep these two blocks identical in all three apps. */
 :root {
+    color-scheme: light;
     --primary-color: #0d6efd;
+    --primary-hover: #0b5ed7;
     --secondary-color: #6c757d;
+    --secondary-hover: #5c636a;
     --danger-color: #dc3545;
+    --danger-hover: #bb2d3b;
     --success-color: #198754;
+    --on-filled-text: white;
+    --page-bg: #f5f5f5;
+    --surface-bg: white;
+    --heading-color: #333;
+    --label-color: #495057;
+    --muted-color: #6c757d;
     --border-color: #dee2e6;
     --hover-bg: #f8f9fa;
+    --danger-text: #dc3545;
+    --summary-bg: #f8d7da;
+    --summary-text: #842029;
+    --summary-border: #f5c2c7;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --shadow-strong: rgba(0, 0, 0, 0.15);
+    --overlay-color: rgba(0, 0, 0, 0.5);
+    --focus-ring: rgba(13, 110, 253, 0.1);
+}
+
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #1a1d20;
+    --surface-bg: #212529;
+    --text-color: #dee2e6;
+    --heading-color: #f8f9fa;
+    --label-color: #adb5bd;
+    --muted-color: #adb5bd;
+    --border-color: #495057;
+    --hover-bg: #2b3035;
+    --link-color: #6ea8fe;
+    --danger-text: #ea868f;
+    --summary-bg: #2c0b0e;
+    --summary-text: #ea868f;
+    --summary-border: #842029;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --shadow-strong: rgba(0, 0, 0, 0.5);
+    --overlay-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Light keeps today's text and link colours (browser / Bootstrap defaults); dark sets them explicitly. */
+[data-bs-theme="dark"] a:not(.btn) {
+    color: var(--link-color);
 }
 
 * {
@@ -17,16 +61,17 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
     margin: 0;
     padding: 20px;
-    background-color: #f5f5f5;
+    background-color: var(--page-bg);
+    color: var(--text-color, var(--bs-body-color, CanvasText));
 }
 
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    background-color: white;
+    background-color: var(--surface-bg);
     padding: 20px;
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px var(--shadow-color);
 }
 
 .header-row {
@@ -40,7 +85,7 @@ body {
 
 .header-row h1 {
     margin: 0;
-    color: #333;
+    color: var(--heading-color);
 }
 
 /* Buttons */
@@ -58,34 +103,76 @@ body {
 
 .btn-primary {
     background-color: var(--primary-color);
-    color: white;
+    color: var(--on-filled-text);
 }
 
 .btn-primary:hover {
-    background-color: #0b5ed7;
+    background-color: var(--primary-hover);
 }
 
 .btn-secondary {
     background-color: var(--secondary-color);
-    color: white;
+    color: var(--on-filled-text);
 }
 
 .btn-secondary:hover {
-    background-color: #5c636a;
+    background-color: var(--secondary-hover);
 }
 
 .btn-danger {
     background-color: var(--danger-color);
-    color: white;
+    color: var(--on-filled-text);
 }
 
 .btn-danger:hover {
-    background-color: #bb2d3b;
+    background-color: var(--danger-hover);
 }
 
 .btn-sm {
     padding: 6px 12px;
     font-size: 12px;
+}
+
+/* Theme switch (light / dark) */
+.theme-switch {
+    display: inline-flex;
+    align-items: center;
+}
+
+.theme-switch[hidden] {
+    display: none;
+}
+
+.theme-switch button {
+    margin: 0;
+    padding: 4px 12px;
+    border: 1px solid var(--primary-color);
+    background-color: var(--surface-bg);
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.theme-switch button:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+.theme-switch button:last-child {
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+}
+
+.theme-switch button[aria-pressed="true"] {
+    background-color: var(--primary-color);
+    color: var(--on-filled-text);
+}
+
+.theme-switch button:focus-visible {
+    position: relative;
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
 }
 
 /* Department filter */
@@ -104,7 +191,7 @@ body {
     padding: 6px 12px;
     border: 1px solid var(--border-color);
     border-radius: 4px;
-    background-color: white;
+    background-color: var(--surface-bg);
     font-size: 14px;
     cursor: pointer;
 }
@@ -116,7 +203,7 @@ body {
 }
 
 .dept-filter-summary {
-    color: var(--secondary-color);
+    color: var(--muted-color);
 }
 
 .dept-filter-options {
@@ -129,8 +216,8 @@ body {
     padding: 8px 12px;
     border: 1px solid var(--border-color);
     border-radius: 4px;
-    background-color: white;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background-color: var(--surface-bg);
+    box-shadow: 0 2px 4px var(--shadow-color);
 }
 
 .dept-filter-options legend {
@@ -152,7 +239,7 @@ body {
 .employee-table td.no-matches {
     text-align: center;
     padding: 24px;
-    color: var(--secondary-color);
+    color: var(--muted-color);
 }
 
 /* Table Styles */
@@ -175,7 +262,7 @@ body {
 
 .employee-table th {
     font-weight: 600;
-    color: #495057;
+    color: var(--label-color);
 }
 
 /* Sortable column headers */
@@ -225,7 +312,7 @@ body {
 .empty-state {
     text-align: center;
     padding: 60px 20px;
-    color: #6c757d;
+    color: var(--muted-color);
 }
 
 .empty-state p {
@@ -247,7 +334,7 @@ body {
     display: block;
     margin-bottom: 5px;
     font-weight: 500;
-    color: #495057;
+    color: var(--label-color);
 }
 
 .form-group input {
@@ -256,12 +343,14 @@ body {
     border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 14px;
+    background-color: var(--surface-bg);
+    color: inherit;
 }
 
 .form-group input:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+    box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .form-group input[readonly] {
@@ -271,19 +360,19 @@ body {
 
 /* Validation Styles */
 .field-validation-error {
-    color: var(--danger-color);
+    color: var(--danger-text);
     font-size: 12px;
     margin-top: 4px;
     display: block;
 }
 
 .validation-summary {
-    background-color: #f8d7da;
-    color: #842029;
+    background-color: var(--summary-bg);
+    color: var(--summary-text);
     padding: 12px;
     border-radius: 4px;
     margin-bottom: 20px;
-    border: 1px solid #f5c2c7;
+    border: 1px solid var(--summary-border);
 }
 
 .validation-summary ul {
@@ -307,7 +396,7 @@ body {
 }
 
 .delete-confirmation h2 {
-    color: var(--danger-color);
+    color: var(--danger-text);
     margin-bottom: 20px;
 }
 
@@ -331,7 +420,7 @@ body {
 .detail-row strong {
     width: 120px;
     font-weight: 500;
-    color: #495057;
+    color: var(--label-color);
 }
 
 .delete-form {
