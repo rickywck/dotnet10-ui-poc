@@ -76,31 +76,6 @@ main {
     }
 }
 
-/* Top navigation bar with the theme switch (colours from the theme tokens in app.css) */
-.top-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    max-width: 1200px;
-    margin: 0 auto 20px;
-    padding: 12px 20px;
-    background-color: var(--surface-bg);
-    border-radius: 8px;
-    box-shadow: 0 2px 4px var(--shadow-color);
-}
-
-.top-nav .top-nav-brand {
-    font-size: 1.25rem;
-    color: inherit;
-    text-decoration: none;
-    word-break: break-all;
-}
-
-    .top-nav .top-nav-brand:hover {
-        text-decoration: underline;
-    }
-
 #blazor-error-ui {
     color-scheme: light only;
     background: lightyellow;

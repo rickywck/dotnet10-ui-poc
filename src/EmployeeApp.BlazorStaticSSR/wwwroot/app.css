@@ -179,6 +179,31 @@ html, body {
     outline-offset: 2px;
 }
 
+/* Top navigation bar with the theme switch: app name left, switch right, aligned with the content */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    padding: 12px 20px;
+    background-color: var(--surface-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.top-nav .top-nav-brand {
+    font-size: 1.25rem;
+    color: inherit;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.top-nav .top-nav-brand:hover {
+    text-decoration: underline;
+}
+
 /* Department filter */
 .dept-filter {
     display: flex;
