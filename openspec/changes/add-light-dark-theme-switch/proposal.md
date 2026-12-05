@@ -33,12 +33,12 @@ _None — there are no existing specs in `openspec/specs/` (this change also int
 - No changes to `EmployeeCore.Shared`, the REST API, data files or routes. No new dependencies.
 - `README.md`: short note on the theme switch.
 
-## Open questions
+## Decisions (formerly open questions)
 
-Non-blocking — each has a chosen default the Developer will follow unless a reviewer says otherwise:
+Resolved 2026-12-05: the reviewer accepted the default for every question. The Developer builds exactly these choices; the alternatives are out of scope.
 
-1. **Navigation bar in the Blazor apps.** Neither Blazor app has a top nav bar today, but AC 1 places the switch there. *Default:* add a minimal top nav bar (app name linking to `/` on the left, theme switch on the right) to both Blazor layouts. Alternative: place the switch in each page's header row instead.
-2. **Form of the switch.** *Default:* a two-option segmented control ("Light" | "Dark", buttons with `aria-pressed`, grouped with the accessible name "Colour theme"). Alternative: a single toggle button whose label shows the current theme.
-3. **Bootstrap in the Blazor apps.** The issue notes Bootstrap 5.3.3 is bundled, but only Razor Pages actually loads it; the Blazor apps use their own `app.css`. *Default:* do not add Bootstrap CSS to the Blazor apps — theme all three via the apps' own CSS custom properties keyed on `data-bs-theme` (which also drives Bootstrap's own dark mode in Razor Pages). Alternative: load Bootstrap in the Blazor apps too (changes their current look).
-4. **JavaScript disabled.** The switch and persistence need client script; Razor Pages and Static SSR otherwise work without it. *Default:* without JavaScript the app renders in Light and the switch is hidden (it is revealed by the script), so no dead control is shown.
-5. **Live OS preference change.** The issue asks only that the *next page load* reflects a changed OS preference. *Default:* no live update mid-page; next load picks it up.
+1. **Navigation bar in the Blazor apps.** Neither Blazor app has a top nav bar today, but AC 1 places the switch there. *Decided:* add a minimal top nav bar (app name linking to `/` on the left, theme switch on the right) to both Blazor layouts.
+2. **Form of the switch.** *Decided:* a two-option segmented control ("Light" | "Dark", buttons with `aria-pressed`, grouped with the accessible name "Colour theme").
+3. **Bootstrap in the Blazor apps.** The issue notes Bootstrap 5.3.3 is bundled, but only Razor Pages actually loads it; the Blazor apps use their own `app.css`. *Decided:* do not add Bootstrap CSS to the Blazor apps — theme all three via the apps' own CSS custom properties keyed on `data-bs-theme` (which also drives Bootstrap's own dark mode in Razor Pages).
+4. **JavaScript disabled.** The switch and persistence need client script; Razor Pages and Static SSR otherwise work without it. *Decided:* without JavaScript the app renders in Light and the switch is hidden (it is revealed by the script), so no dead control is shown.
+5. **Live OS preference change.** The issue asks only that the *next page load* reflects a changed OS preference. *Decided:* no live update mid-page; next load picks it up.
