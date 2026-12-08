@@ -388,6 +388,10 @@ html, body {
 }
 
 /* Validation Styles */
+.error-heading {
+    color: var(--danger-text);
+}
+
 .field-validation-error {
     color: var(--danger-text);
     font-size: 12px;
