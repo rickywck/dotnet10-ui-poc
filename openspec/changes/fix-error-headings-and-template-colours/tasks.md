@@ -2,10 +2,10 @@
 
 ## 1. Error page headings
 
-- [ ] 1.1 Add `.error-heading { color: var(--danger-text); }` identically to `src/EmployeeApp.RazorPages/wwwroot/css/site.css`, `src/EmployeeApp.BlazorStaticSSR/wwwroot/app.css` and `src/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA/wwwroot/app.css`, outside the token blocks. Verify with `grep -n 'error-heading' -A2` that the three rules match and that the token blocks are unchanged (`git diff` shows no change in them).
-- [ ] 1.2 In `src/EmployeeApp.RazorPages/Pages/Error.cshtml`, replace `text-danger` with `error-heading` on the `<h1>` and `<h2>`. Verify by requesting `/Error` from the running app (`dotnet run`, curl) that both headings carry `class="error-heading"` and the text is unchanged.
-- [ ] 1.3 In `src/EmployeeApp.BlazorStaticSSR/Components/Pages/Error.razor`, replace `text-danger` with `error-heading` and wrap the page body (headings through the last paragraph) in `<div class="container">`. Verify by curling `/Error` that the headings are inside a `.container` element and carry `error-heading`, with the text unchanged.
-- [ ] 1.4 Make the same change as 1.3 in `src/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA/Components/Pages/Error.razor`. Verify with the same curl check against the WebAssembly host.
+- [x] 1.1 Add `.error-heading { color: var(--danger-text); }` identically to `src/EmployeeApp.RazorPages/wwwroot/css/site.css`, `src/EmployeeApp.BlazorStaticSSR/wwwroot/app.css` and `src/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA/wwwroot/app.css`, outside the token blocks. Verify with `grep -n 'error-heading' -A2` that the three rules match and that the token blocks are unchanged (`git diff` shows no change in them).
+- [x] 1.2 In `src/EmployeeApp.RazorPages/Pages/Error.cshtml`, replace `text-danger` with `error-heading` on the `<h1>` and `<h2>`. Verify by requesting `/Error` from the running app (`dotnet run`, curl) that both headings carry `class="error-heading"` and the text is unchanged.
+- [x] 1.3 In `src/EmployeeApp.BlazorStaticSSR/Components/Pages/Error.razor`, replace `text-danger` with `error-heading` and wrap the page body (headings through the last paragraph) in `<div class="container">`. Verify by curling `/Error` that the headings are inside a `.container` element and carry `error-heading`, with the text unchanged.
+- [x] 1.4 Make the same change as 1.3 in `src/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA/Components/Pages/Error.razor`. Verify with the same curl check against the WebAssembly host.
 
 ## 2. Remove dormant template colours
 
