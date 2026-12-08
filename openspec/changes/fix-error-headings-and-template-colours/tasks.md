@@ -9,9 +9,9 @@
 
 ## 2. Remove dormant template colours
 
-- [ ] 2.1 Delete `src/EmployeeApp.BlazorStaticSSR/Components/Layout/MainLayout.razor.css` and `src/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA/Components/Layout/MainLayout.razor.css`. Verify with `dotnet build EmployeeAppDemo.slnx` that both apps build.
-- [ ] 2.2 Delete the unused Static SSR component `src/EmployeeApp.BlazorStaticSSR/Components/Layout/ReconnectModal.razor`, `.razor.css` and `.razor.js`. Verify that `grep -rn ReconnectModal src` finds nothing and that the build succeeds.
-- [ ] 2.3 Run the literal-colour check over every `.css` file under `src/` except `wwwroot/lib`, `bin` and `obj`. Skip custom-property (`--*`) declarations and match hex, `rgb(`, `rgba(`, `hsl(`, `hsla(` and named colour values (not `white-space`). Verify that it reports no match.
+- [x] 2.1 Delete `src/EmployeeApp.BlazorStaticSSR/Components/Layout/MainLayout.razor.css` and `src/EmployeeApp.BlazorSPA/EmployeeApp.BlazorSPA/Components/Layout/MainLayout.razor.css`. Verify with `dotnet build EmployeeAppDemo.slnx` that both apps build.
+- [x] 2.2 Delete the unused Static SSR component `src/EmployeeApp.BlazorStaticSSR/Components/Layout/ReconnectModal.razor`, `.razor.css` and `.razor.js`. Verify that `grep -rn ReconnectModal src` finds nothing and that the build succeeds.
+- [x] 2.3 Run the literal-colour check over every `.css` file under `src/` except `wwwroot/lib`, `bin` and `obj`. Skip custom-property (`--*`) declarations and match hex, `rgb(`, `rgba(`, `hsl(`, `hsla(` and named colour values (not `white-space`). Verify that it reports no match.
 
 ## 3. Integration checks
 
