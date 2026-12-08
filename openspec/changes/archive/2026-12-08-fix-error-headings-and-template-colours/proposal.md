@@ -31,6 +31,8 @@ _None._
 
 ## Open questions
 
+_Resolved 2026-12-08: the requester accepted all three defaults below; the implementation follows them._
+
 1. **Surface panel on the Blazor error page.** Because of the 4.5:1 rule, the same red as in Razor Pages Light (`#dc3545`) needs the white surface panel; the plain grey page background gives only 4.15:1. Options: (a) wrap the Blazor error page content in the same `.container` panel the other pages use, so it matches Razor Pages; (b) use a darker light-theme red in all apps, which conflicts with "Razor Pages Light looks as today"; (c) use a darker red only in Blazor, which conflicts with "identical across the apps". **Default: (a).** The wording does not change, but the page now sits on the panel.
 2. **Remove or re-token the dormant template styles?** Options: (a) delete both `MainLayout.razor.css` files and the unused Static SSR `ReconnectModal` component; (b) keep them and replace every literal with new colour tokens, which adds sidebar, top-row, error-bar and reconnect tokens to the shared token blocks. **Default: (a).** Nothing renders these rules, wiring them up is out of scope, and (b) would grow the token blocks with colours no page uses.
 3. **Which token definitions are allowed to hold literal colours?** The Razor Pages `_Layout.cshtml.css` defines its header/footer tokens on `header, footer` and `[data-bs-theme="dark"] header, [data-bs-theme="dark"] footer`, not on `:root`. **Default:** count any custom property (`--*`) declared in a light/dark token rule as a token definition. That file is allowed as it is, and the grep check skips custom-property declarations. CSS keywords that are not literal colours (`currentColor`, `CanvasText` as the system fallback in the `color:` chain) are also allowed.
