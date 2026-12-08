@@ -15,6 +15,6 @@
 
 ## 3. Integration checks
 
-- [ ] 3.1 Run `dotnet build EmployeeAppDemo.slnx` and `dotnet test EmployeeAppDemo.slnx`. Verify that both pass.
-- [ ] 3.2 Smoke-test Razor Pages and Blazor Static SSR with `dotnet run` and curl. Verify that the list (with sort and filter query), create, edit and delete pages render the same HTML as on `master` (no diff).
+- [x] 3.1 Run `dotnet build EmployeeAppDemo.slnx` and `dotnet test EmployeeAppDemo.slnx`. Verify that both pass.
+- [x] 3.2 Smoke-test Razor Pages and Blazor Static SSR with `dotnet run` and curl. Verify that the list (with sort and filter query), create, edit and delete pages render the same HTML as on `master` (no diff).
 - [ ] 3.3 Manual browser check (human, pre-merge): in each app, open `/Error` in Light and in Dark and switch the theme on the page. Verify that the headings are red (`#dc3545` Light, `#ea868f` Dark), identical across the apps and update live. Then verify that the list, forms and nav bar look as before in both themes.
